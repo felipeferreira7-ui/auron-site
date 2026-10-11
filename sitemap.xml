@@ -7,7 +7,7 @@
         <loc>https://auronnegocios.com.br/</loc>
         <xhtml:link rel="alternate" hreflang="pt-br" href="https://auronnegocios.com.br/"/>
         <xhtml:link rel="alternate" hreflang="en"    href="https://auronnegocios.com.br/en/"/>
-        <lastmod>2026-09-02</lastmod>
+        <lastmod>2026-10-11</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -27,7 +27,7 @@
     <!-- Serviços -->
     <url>
         <loc>https://auronnegocios.com.br/servicos/venda-de-empresas/</loc>
-        <lastmod>2026-09-02</lastmod>
+        <lastmod>2026-10-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
@@ -49,14 +49,14 @@
     <!-- Insights / Blog -->
     <url>
         <loc>https://auronnegocios.com.br/insights/</loc>
-        <lastmod>2026-09-02</lastmod>
+        <lastmod>2026-10-11</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.85</priority>
     </url>
 
     <url>
         <loc>https://auronnegocios.com.br/insights/como-vender-minha-empresa/</loc>
-        <lastmod>2026-09-02</lastmod>
+        <lastmod>2026-10-11</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

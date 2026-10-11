@@ -1,6 +1,15 @@
 # Registro SEO e GEO
 
-Atualizado em 18 de setembro de 2026.
+Atualizado em 11 de outubro de 2026.
+
+## Outubro de 2026
+
+- Separadas as intenções de busca: página de serviço para contratação da venda e artigo para orientação inicial.
+- A página de venda recebeu título, descrição, chamada e perguntas mais diretas.
+- O artigo "como vender minha empresa" ganhou orientação sobre preparação, venda parcial, compradores e fatores de valor.
+- A home passou a apontar diretamente para a página de venda.
+- A antiga URL de valuation encaminha imediatamente à página de venda, sem apresentar o serviço avulso.
+- O sitemap reflete as páginas modificadas e os links de contato geram eventos `contact_start` no GA4. O evento mede abertura do canal, não uma mensagem recebida.
 
 ## Implementado
 

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initDealsToggle();
     initConfidentialIntake();
+    trackContactClicks();
 });
 
 // --- Deals Page Expansion ---
@@ -65,7 +66,19 @@ function initConfidentialIntake() {
             `Contexto: ${data.get('message')}`
         ].join('\n');
 
+        if (typeof gtag === 'function') gtag('event', 'contact_start', { contact_method: 'whatsapp_triagem' });
         window.open(`https://wa.me/5511947684604?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    });
+}
+
+function trackContactClicks() {
+    document.querySelectorAll('a[href*="wa.me"], a[href*="docs.google.com/forms"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                const method = link.dataset.leadClick || (link.href.includes('wa.me') ? 'whatsapp_direto' : 'formulario_aberto');
+                gtag('event', 'contact_start', { contact_method: method });
+            }
+        });
     });
 }
 
