@@ -100,18 +100,42 @@ function initConfidentialIntake() {
             `Contexto: ${data.get('message')}`
         ].join('\n');
 
-        if (typeof gtag === 'function') gtag('event', 'triagem_concluida', { contact_method: 'whatsapp_triagem', objetivo: ['indefinido','venda','compra','imovel','outro'][role.selectedIndex], faixa: sizeInput.selectedIndex, origem_setor: Object.prototype.hasOwnProperty.call(sectors,query.get('setor')) ? query.get('setor') : 'direto' });
-        window.open(`https://wa.me/5511947684604?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        const params = {
+            contact_method: 'whatsapp_triagem',
+            objetivo: ['indefinido','venda','compra','imovel','outro'][role.selectedIndex],
+            faixa: sizeInput.selectedIndex,
+            origem_setor: Object.prototype.hasOwnProperty.call(sectors,query.get('setor')) ? query.get('setor') : 'direto'
+        };
+        measureAuron('triagem_concluida', params);
+        measureAuron('whatsapp_intencao', params);
+        const reference = '[AURON-SITE / ' + params.objetivo + ' / ' + params.origem_setor + ']';
+        window.open('https://wa.me/5511947684604?text=' + encodeURIComponent(message + '\n' + reference), '_blank', 'noopener');
     });
 }
 
+// Only fixed categories go to Analytics. Never forward form fields, message text or phone numbers.
+function measureAuron(event, params) {
+    try {
+        if (typeof gtag === 'function') gtag('event', event, params);
+    } catch (_) { /* Analytics must not prevent a conversation. */ }
+}
+
 function trackContactClicks() {
-    document.querySelectorAll('a[href*="wa.me"], a[href*="docs.google.com/forms"]').forEach((link) => {
-        link.addEventListener('click', () => {
-            if (typeof gtag === 'function') {
-                const method = link.dataset.leadClick || (link.href.includes('wa.me') ? 'whatsapp_direto' : 'formulario_aberto');
-                gtag('event', 'clique_contato', { contact_method: method });
+    const source = document.documentElement.lang.startsWith('en') ? 'en' : 'pt';
+    document.querySelectorAll('a[href^="https://wa.me/"], a[href*="docs.google.com/forms"]').forEach(link => {
+        const target = new URL(link.href);
+        const whatsapp = target.hostname === 'wa.me';
+        if (whatsapp) {
+            const text = target.searchParams.get('text') || '';
+            if (!text.includes('[AURON-SITE')) {
+                target.searchParams.set('text', text + '\n[AURON-SITE / direto / ' + source + ']');
+                link.href = target.href;
             }
+        }
+        link.addEventListener('click', () => {
+            const method = whatsapp ? 'whatsapp_direto' : 'formulario_aberto';
+            measureAuron('clique_contato', {contact_method: method});
+            if (whatsapp) measureAuron('whatsapp_intencao', {contact_method: method, objetivo: 'indefinido', origem_setor: 'direto'});
         });
     });
 }

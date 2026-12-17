@@ -1806,3 +1806,9 @@ h1,h2,h3,p,a{overflow-wrap:anywhere}
 .decisions h2{font:2rem Georgia,serif;margin-bottom:16px}.decisions p,#limit-note{line-height:1.7;max-width:74ch}#limit-note{font-size:.95rem;margin-bottom:12px}
 
 .page-hero .hero-subtitle{margin:1.5rem auto 0;text-align:center}
+
+.contexto-auron{padding:clamp(38px,5vw,78px) 0;background:#f4efe6;color:#102629}
+.contexto-auron h2{font:normal clamp(1.6rem,3vw,2.45rem)/1.2 Georgia,serif;max-width:38ch;color:inherit;margin:0 0 22px}
+.contexto-auron p{max-width:78ch;color:inherit;line-height:1.75;margin-bottom:16px}
+.contexto-auron a{display:inline-block;color:#16494d;text-decoration:underline;text-underline-offset:5px;line-height:1.65;padding:6px 0}
+.mapa-auron{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 30px}
