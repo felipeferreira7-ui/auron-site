@@ -64,7 +64,13 @@ function trackContactClicks() {
                 link.href = target.href;
             }
         }
-        link.addEventListener('click', () => {
+        if (!whatsapp && typeof HTMLDialogElement !== 'undefined') link.setAttribute('aria-haspopup','dialog');
+        link.addEventListener('click', event => {
+            if (!whatsapp && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+                typeof HTMLDialogElement !== 'undefined' && !document.querySelector('.contact-window')) {
+                openContact(link, source === 'en');
+                event.preventDefault();
+            }
             const method = whatsapp ? 'whatsapp_direto' : 'formulario_aberto';
             measureAuron('clique_contato', {contact_method: method});
             if (!whatsapp) measureAuron('formulario_aberto', {
@@ -114,7 +120,7 @@ function initMobileMenu() {
 
     // Close menu on link click
     links.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener("click", () => {
             toggle.classList.remove('active');
             links.classList.remove('active'); toggle.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('menu-open');
@@ -156,4 +162,30 @@ function initScrollReveal() {
     });
 
     reveals.forEach(el => observer.observe(el));
+}
+
+function openContact(link, english) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'contact-window';
+    dialog.setAttribute('aria-labelledby','contact-title');
+    dialog.innerHTML = '<header><strong id="contact-title"></strong><button type="button" autofocus></button></header><iframe referrerpolicy="no-referrer"></iframe><a target="_blank" rel="noopener noreferrer"></a>';
+    const title = english ? 'Contact Auron · Portuguese form' : 'Contato confidencial';
+    dialog.querySelector('strong').textContent = title;
+    const button = dialog.querySelector('button');
+    button.textContent = english ? 'Close ×' : 'Fechar ×';
+    button.onclick = () => dialog.close();
+    const fallback = dialog.querySelector('a');
+    fallback.href = link.href;
+    fallback.textContent = english ? 'Open Google Forms in a new tab ↗' : 'Abrir no Google Forms em outra aba ↗';
+    const frame = dialog.querySelector('iframe');
+    frame.title = title;
+    const url = new URL(link.href);
+    url.searchParams.set('embedded','true');
+    frame.src = url.href;
+    dialog.addEventListener('close', () => {
+        dialog.remove();
+        link.focus({preventScroll:true});
+    }, {once:true});
+    document.body.append(dialog);
+    dialog.showModal();
 }
